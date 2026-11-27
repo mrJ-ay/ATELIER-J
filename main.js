@@ -225,7 +225,15 @@ export const categoryData = {
         url: 'https://curia-sigma.vercel.app',
         shot: 'curia.png',
         desc: '민·형사 소장 접수, 원뱅크 에스크로 기반 자유 변호사 선임, 공개 변론(이의 있소!) 및 재판관 판결 선고 시 계좌 강제추심·교화소 자동 투옥이 집행되는 최고 법원.'
-      }
+      },
+      {
+        title: 'VERITAS',
+        ko: '베리타스 · 국립대학교 & 국가고시원',
+        badge: '국립대학 · CBT 사법시험',
+        url: 'https://veritas-beta-nine.vercel.app',
+        shot: 'veritas.png',
+        desc: '5개 단과대학 입학·학위기(학사·석사·박사) 수여, 학술원 논문 등재, 대자보 광장 및 CURIA 공인변호사 자격을 검정하는 실전 CBT 국가고시원.'
+      },
     ]
   }
 };
