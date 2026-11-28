@@ -163,12 +163,12 @@ export const categoryData = {
         desc: '딥 포레스트 & 세이지 미니멀 테마로 웹·뉴스·위키·개발·ATELIER J를 통합 검색하는 서핑 포탈.'
       },
       {
-        title: 'ATELIER WIKI',
-        ko: '아뜰리에 문서·세계관 위키',
-        badge: '위키 · 지식 아카이브',
+        title: 'FOLIO',
+        ko: '아뜰리에 시티 공식 위키',
+        badge: '공식 위키',
         url: 'https://atelier-wiki.onrender.com/',
-        shot: 'atelier-wiki.svg',
-        desc: '아뜰리에의 주요 문서와 세계관을 한곳에서 탐색하는 위키.'
+        shot: 'folio-home.png',
+        desc: '아텔리에 시티의 공식 위키 백과사전. 도시의 사건과 인물, 제도를 기록하고 토론하는 문서 아카이브.'
       },
       {
         title: 'DISPATCH',
@@ -616,4 +616,5 @@ async function initOneIdAuth() {
     } catch { /* keep cached UI if offline */ }
   }
 }
+
 
