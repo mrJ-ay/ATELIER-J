@@ -136,7 +136,7 @@ export const categoryData = {
   tool: {
     ko: '도구 · AI',
     en: 'TOOLS & UTILITIES',
-    desc: 'OCR 비전 AI, 인쇄물 조판 엔진, 통합 고객지원 센터 등 일상과 업무를 돕는 실용 도구 모음입니다.',
+    desc: '웹 검색 포털, 위키, 고객센터, 행정·법률 서비스 등 다양한 웹 도구와 플랫폼입니다.',
     works: [
       {
         title: 'WORDLENS',
@@ -161,6 +161,14 @@ export const categoryData = {
         url: 'https://kinecta.vercel.app',
         shot: 'kinecta.png',
         desc: '딥 포레스트 & 세이지 미니멀 테마로 웹·뉴스·위키·개발·ATELIER J를 통합 검색하는 서핑 포탈.'
+      },
+      {
+        title: 'ATELIER WIKI',
+        ko: '아뜰리에 문서·세계관 위키',
+        badge: '위키 · 지식 아카이브',
+        url: 'https://atelier-wiki.onrender.com/',
+        shot: 'atelier-wiki.svg',
+        desc: '아뜰리에의 주요 문서와 세계관을 한곳에서 탐색하는 위키.'
       },
       {
         title: 'DISPATCH',

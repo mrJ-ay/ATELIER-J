@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">ATELIER WIKI</title>
+  <desc id="desc">아뜰리에 문서 위키 미리보기</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#202027"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c99355" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#c99355" stop-opacity=".02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+  <rect x="42" y="42" width="1196" height="716" rx="22" fill="#101014" stroke="#c99355" stroke-opacity=".32"/>
+  <path d="M64 42h1152a22 22 0 0 1 22 22v54H42V64a22 22 0 0 1 22-22Z" fill="#19191e"/>
+  <circle cx="78" cy="82" r="8" fill="#c99355" opacity=".9"/>
+  <circle cx="106" cy="82" r="8" fill="#777780"/>
+  <circle cx="134" cy="82" r="8" fill="#777780"/>
+  <rect x="226" y="66" width="700" height="32" rx="16" fill="#0d0d10"/>
+  <text x="576" y="88" fill="#85858c" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">atelier-wiki.onrender.com</text>
+  <rect x="42" y="118" width="245" height="640" fill="#151519"/>
+  <text x="78" y="178" fill="#c99355" font-family="Georgia,serif" font-size="28" font-weight="700" letter-spacing="2">FOLIO</text>
+  <path d="M78 198h168" stroke="#c99355" stroke-opacity=".42"/>
+  <rect x="68" y="226" width="193" height="42" rx="10" fill="url(#paper)"/>
+  <text x="91" y="253" fill="#f4e7d5" font-family="Arial,sans-serif" font-size="17" font-weight="700">대문</text>
+  <text x="91" y="307" fill="#a4a3a8" font-family="Arial,sans-serif" font-size="15">최근 변경</text>
+  <text x="91" y="353" fill="#a4a3a8" font-family="Arial,sans-serif" font-size="15">문서 목록</text>
+  <text x="91" y="399" fill="#a4a3a8" font-family="Arial,sans-serif" font-size="15">분류</text>
+  <rect x="342" y="168" width="810" height="524" rx="16" fill="#17171b" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="396" y="226" fill="#c99355" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3">ATELIER J · ENCYCLOPEDIA</text>
+  <text x="396" y="302" fill="#f5f3ef" font-family="Arial,sans-serif" font-size="56" font-weight="700">대문</text>
+  <rect x="396" y="328" width="622" height="2" fill="#c99355" opacity=".72"/>
+  <text x="396" y="384" fill="#c7c5c1" font-family="Arial,sans-serif" font-size="20">아뜰리에의 문서와 세계관을 모아 보는 위키</text>
+  <rect x="396" y="427" width="700" height="104" rx="12" fill="#202025"/>
+  <text x="426" y="468" fill="#c99355" font-family="Arial,sans-serif" font-size="15" font-weight="700">주요 문서</text>
+  <text x="426" y="501" fill="#dedbd5" font-family="Arial,sans-serif" font-size="18">ATELIER J　·　ONEID　·　AGORA　·　CURIA</text>
+  <rect x="396" y="558" width="216" height="60" rx="10" fill="#c99355"/>
+  <text x="504" y="596" fill="#111113" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">문서 둘러보기 ↗</text>
+  <text x="396" y="656" fill="#85858c" font-family="Arial,sans-serif" font-size="13">KNOWLEDGE · COMMUNITY · ATELIER</text>
+  <text x="1162" y="714" fill="#c99355" font-family="Georgia,serif" font-size="18" text-anchor="end" letter-spacing="2">A·J</text>
+</svg>
