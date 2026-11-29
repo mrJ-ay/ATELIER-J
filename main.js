@@ -195,6 +195,14 @@ export const categoryData = {
         desc: '현재 위치 기반으로 주변 병·의원, 치과, 약국과 24시간 응급의료기관을 즉시 탐색하는 플랫폼.'
       },
       {
+        title: 'AXIS',
+        ko: '액시스 · 다차원 성향·설문 포털',
+        badge: '성향 테스트 · 통계',
+        url: 'https://axis-seven-eta.vercel.app',
+        shot: 'axis.png',
+        desc: '일상 습관을 다차원 축으로 분석하는 MBTI형 인터랙티브 설문 포털. 일상 습관 기반 정치 성향·정당 노선 테스트 및 실시간 통계·ONEID 로그인 지원.'
+      },
+      {
         title: 'AGORA',
         ko: '아고라 · 가상 국민의회',
         badge: '가상의회 · 정책입법',
