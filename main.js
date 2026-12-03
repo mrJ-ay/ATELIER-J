@@ -130,6 +130,14 @@ export const categoryData = {
         url: 'https://pulse-2g12.onrender.com',
         shot: 'pulse.png',
         desc: '화면공유·웹캠 WebRTC 송출, 채팅 창 분리, ONE BANK 실시간 후원 및 TTS 낭독을 지원하는 라이브 방송 플랫폼.'
+      },
+      {
+        title: 'CHIARO',
+        ko: '키아로 국립미술관 · 시민 출품',
+        badge: '미술관 · 작품 출품',
+        url: 'https://chiaro-kappa.vercel.app',
+        shot: 'chiaro-v3.png',
+        desc: '브라우저 캔버스에 직접 그린 그림을 그대로 걸어 전시하는 아텔리에 시티 국립미술관. 붓·색·되돌리기 도구와 ONEID 인증 작가 표식을 지원합니다.'
       }
     ]
   },
@@ -355,8 +363,12 @@ function renderCategoryPage(catKey) {
   catHeroTitle.textContent = `${data.ko}`;
   catHeroDesc.textContent = data.desc;
 
-  // Render project cards
-  categoryCardsGrid.innerHTML = data.works
+  // Render project cards (alphabetical order by title)
+  const sortedWorks = [...data.works].sort((a, b) =>
+    a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })
+  );
+
+  categoryCardsGrid.innerHTML = sortedWorks
     .map(
       (work) => `
     <article class="cat_project_card">

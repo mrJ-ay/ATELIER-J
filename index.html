@@ -3,20 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, minimum-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#050806" />
     <meta name="description" content="ATELIER J · 웹 프로젝트 포털" />
     <title>ATELIER J</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261119_agora_v1" />
+    <link rel="stylesheet" href="style.css?v=20261202_xmas_v6" />
   </head>
   <body>
+    <div class="xmas_snow" id="xmasSnow" aria-hidden="true"></div>
     <!-- Top Fixed Header (항상 상단에 위치) -->
     <header id="main_header">
       <div class="header_left">
         <a href="#home" class="header_brand" id="brandHomeLink">
-          <span class="en">ATELIER J</span>
+          <span class="en">ATELIER J<svg class="santa_hat" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><path d="M4 27C5 17 13 7 24 5c8-1.4 15 2 18 7-8-3-18-1-26 7-4 4-8 7.6-12 8z" fill="#c8262f"/><rect x="1.5" y="24" width="23" height="9" rx="4.5" fill="#f7f3ea" transform="rotate(-5 13 28.5)"/><circle cx="41.5" cy="11.5" r="4.6" fill="#f7f3ea"/></svg></span>
           <span class="divider">/</span>
           <span class="ko">아뜰리에 J</span>
         </a>
@@ -38,21 +39,102 @@
           </form>
           <a href="#login" id="oneidAuthBtn" class="util_link">ONEID 로그인</a>
           <a href="https://oneid-helpdesk.onrender.com/?service=ATELIER%20J" target="_blank" rel="noopener" class="util_link">고객센터</a>
+          <button type="button" class="mob_menu_btn" id="mobMenuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobMenu">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
+      <!-- 크리스마스 가랜드 조명 -->
+      <div class="xmas_garland" id="xmasGarland" aria-hidden="true"></div>
     </header>
 
     <!-- 1. LANDING PORTAL VIEW (HOME) -->
+
+    <div class="mob_menu" id="mobMenu" hidden>
+      <div class="mob_menu_inner">
+        <p class="mob_menu_label">카테고리</p>
+        <button type="button" class="mob_menu_item" data-mobile-view="home">홈<span>HOME</span></button>
+        <button type="button" class="mob_menu_item" data-mobile-view="all">전체 보기<span>ALL</span></button>
+        <button type="button" class="mob_menu_item" data-mobile-view="game">게임<span>GAME</span></button>
+        <button type="button" class="mob_menu_item" data-mobile-view="finance">금융 · 마켓<span>FINANCE</span></button>
+        <button type="button" class="mob_menu_item" data-mobile-view="media">미디어 · 창작<span>MEDIA</span></button>
+        <button type="button" class="mob_menu_item" data-mobile-view="tool">도구 · AI<span>TOOLS</span></button>
+        <div class="mob_menu_links">
+          <a href="#login" id="mobOneidLink">ONEID 로그인</a>
+          <a href="https://oneid-helpdesk.onrender.com/?service=ATELIER%20J" target="_blank" rel="noopener">고객센터</a>
+        </div>
+      </div>
+    </div>
+
     <main id="view_home" class="page_view active">
       <div class="landing_wrap">
+      <!-- 크리스마스 백그라운드 트리 -->
+      <div class="xmas_bgtree" aria-hidden="true">
+        <svg viewBox="0 0 600 860" preserveAspectRatio="xMidYMax meet" focusable="false">
+          <defs>
+            <linearGradient id="bgTreeFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2f6b4a" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#0c1712" stop-opacity=".15"/>
+            </linearGradient>
+            <linearGradient id="bgTreeGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e2c080" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#e2c080" stop-opacity=".2"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#bgTreeGold)" stroke-width="2.4" fill="url(#bgTreeFill)" stroke-linejoin="round">
+            <path d="M300 104 L374 268 L226 268 Z"/>
+            <path d="M300 202 L410 408 L190 408 Z"/>
+            <path d="M300 322 L448 566 L152 566 Z"/>
+            <path d="M300 452 L488 742 L112 742 Z"/>
+          </g>
+          <path d="M300 34 L311 64 L344 64 L318 84 L329 116 L300 96 L271 116 L282 84 L256 64 L289 64 Z" fill="none" stroke="#e2c080" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="284" y="742" width="32" height="84" fill="#3a2a1c" stroke="url(#bgTreeGold)" stroke-width="2"/>
+          <g class="bgTreeLights" fill="#f0c46a">
+            <circle cx="300" cy="170" r="4.2"/>
+            <circle cx="262" cy="228" r="4.2"/>
+            <circle cx="338" cy="236" r="4.2"/>
+            <circle cx="250" cy="330" r="4.2"/>
+            <circle cx="300" cy="300" r="4.2"/>
+            <circle cx="352" cy="348" r="4.2"/>
+            <circle cx="210" cy="470" r="4.2"/>
+            <circle cx="262" cy="430" r="4.2"/>
+            <circle cx="318" cy="452" r="4.2"/>
+            <circle cx="372" cy="486" r="4.2"/>
+            <circle cx="168" cy="640" r="4.2"/>
+            <circle cx="232" cy="596" r="4.2"/>
+            <circle cx="300" cy="620" r="4.2"/>
+            <circle cx="368" cy="588" r="4.2"/>
+            <circle cx="436" cy="646" r="4.2"/>
+          </g>
+        </svg>
+      </div>
         <!-- Main Center: Logo + 3 Flagship Cards + Right Category Tabs -->
         <div class="inr inr_kansong">
           <!-- Brand Logo Block -->
           <div class="card logo_card">
+            <div class="xmas_ornaments" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="brand_logo_text">
               <span class="en_brand">ATELIER J</span>
               <span class="ko_brand">아뜰리에 J</span>
               <p class="brand_desc">DearJ가 제작한 15개의 독립 웹 서비스와 가상 경제, 실시간 시뮬레이션의 관문입니다.</p>
+              <div class="xmas_season">
+                <div class="xmas_season_left">
+                  <p class="brand_season"><i class="xmas_tree" aria-hidden="true"></i>Merry Christmas · 2026</p>
+                  <p class="xmas_season_note">12.25 크리스마스 · 아뜰리에 J 겨울 시즌 오픈</p>
+                </div>
+                <div class="xmas_seal">
+                  <svg class="xmas_wreath" viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="21" fill="none" stroke="#2b6247" stroke-width="9" stroke-dasharray="4 3" stroke-linecap="round" />
+                    <circle cx="32" cy="32" r="21" fill="none" stroke="#3d7d5b" stroke-width="3.4" stroke-dasharray="2 6" opacity="0.85" />
+                    <circle cx="17" cy="21" r="3" fill="#c8262f" />
+                    <circle cx="45" cy="23" r="2.6" fill="#c8262f" />
+                    <circle cx="46" cy="43" r="2.4" fill="#c8262f" />
+                    <circle cx="20" cy="45" r="2.8" fill="#c8262f" />
+                    <path d="M32 55l-5-6h10z" fill="#d9b06a" />
+                  </svg>
+                  <span class="xmas_dday" id="xmasDday">D-23</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -142,6 +224,7 @@
         <!-- Bottom Copyright -->
         <div class="copyright">
           &copy; 2026 ATELIER J · DearJ. All rights reserved.
+          <span class="xmas_signoff">✦ Merry Christmas &amp; Happy New Year ✦</span>
           <span class="cold_note">※ 무료 서버 특성상 처음 들어갈 때 30~50초의 부팅 시간이 발생할 수 있습니다.</span>
         </div>
       </div>
@@ -187,6 +270,7 @@
               <span class="f_copy">&copy; 2026 ATELIER J · DearJ. All rights reserved.</span>
             </div>
             <div class="footer_right">
+              <span class="xmas_signoff">✦ Merry Christmas · 2026 ✦</span>
               <span class="f_note">※ 무료 서버 인스턴스 슬립 해제 시 약 30~50초의 부팅 시간이 소요됩니다.</span>
             </div>
           </div>
@@ -194,6 +278,92 @@
       </div>
     </main>
 
+    <script>
+      (function () {
+        const layer = document.getElementById('xmasSnow');
+        if (!layer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const count = window.innerWidth < 760 ? 26 : 48;
+        for (let i = 0; i < count; i += 1) {
+          const flake = document.createElement('i');
+          const roll = Math.random();
+          const size = roll < 0.16 ? 3.2 + Math.random() * 2.2 : 2 + Math.random() * 3.4;
+          if (roll < 0.16) flake.className = 'glint';
+          else if (roll > 0.78) flake.className = 'soft';
+          flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+          flake.style.width = size.toFixed(1) + 'px';
+          flake.style.height = size.toFixed(1) + 'px';
+          flake.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+          flake.style.animationDuration = (9 + Math.random() * 14).toFixed(1) + 's';
+          flake.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+          layer.appendChild(flake);
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        const garland = document.getElementById('xmasGarland');
+        if (garland) {
+          const colors = ['#e8454f', '#f0c46a', '#5fb785', '#fff3dc', '#e8454f', '#f0c46a'];
+          const count = window.innerWidth < 760 ? 11 : 18;
+          for (let i = 0; i < count; i += 1) {
+            const bulb = document.createElement('i');
+            const x = (i + 0.5) / count;
+            bulb.style.left = (x * 100).toFixed(2) + '%';
+            bulb.style.top = (4 + Math.sin(Math.PI * x) * (window.innerWidth < 760 ? 12 : 20)).toFixed(1) + 'px';
+            bulb.style.setProperty('--bulb', colors[i % colors.length]);
+            bulb.style.animationDelay = (-Math.random() * 3.4).toFixed(2) + 's';
+            garland.appendChild(bulb);
+          }
+        }
+
+        const dday = document.getElementById('xmasDday');
+        if (dday) {
+          const now = new Date();
+          const year = now.getFullYear();
+          let xmas = new Date(year, 11, 25);
+          if (now > new Date(year, 11, 25, 23, 59, 59)) xmas = new Date(year + 1, 11, 25);
+          const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const diff = Math.round((xmas - today) / 86400000);
+          dday.textContent = diff === 0 ? '오늘!' : diff > 0 ? 'D-' + diff : '';
+          if (diff === 0) dday.classList.add('is-today');
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        const btn = document.getElementById('mobMenuBtn');
+        const menu = document.getElementById('mobMenu');
+        if (!btn || !menu) return;
+
+        const setOpen = (open) => {
+          menu.hidden = !open;
+          btn.setAttribute('aria-expanded', String(open));
+          btn.classList.toggle('is-open', open);
+          document.body.classList.toggle('mob_menu_open', open);
+        };
+
+        btn.addEventListener('click', () => setOpen(menu.hidden));
+
+        menu.querySelectorAll('[data-mobile-view]').forEach((item) => {
+          item.addEventListener('click', () => {
+            const view = item.dataset.mobileView;
+            const target = document.querySelector('.header_nav .nav_btn[data-view="' + view + '"]');
+            if (target) target.click();
+            setOpen(false);
+          });
+        });
+
+        document.getElementById('mobOneidLink')?.addEventListener('click', () => setOpen(false));
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !menu.hidden) setOpen(false);
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 980 && !menu.hidden) setOpen(false);
+        });
+      })();
+    </script>
     <script type="module" src="main.js?v=20261129_veritas_folio_v1"></script>
   </body>
 </html>

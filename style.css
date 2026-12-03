@@ -817,3 +817,1138 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   CHRISTMAS 2026 — 시즌 테마
+   ========================================================================== */
+html,
+body {
+  background-color: #050806;
+}
+
+body {
+  background:
+    radial-gradient(1100px 640px at 78% -10%, rgba(31, 74, 53, 0.5), transparent 62%),
+    radial-gradient(880px 560px at 6% 108%, rgba(179, 36, 47, 0.18), transparent 64%),
+    #050806;
+}
+
+#main_header {
+  background: rgba(5, 9, 7, 0.88);
+  border-bottom: 1px solid rgba(201, 147, 85, 0.26);
+}
+
+#main_header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #b3242f, #c99355 34%, #2c6a4a 68%, #b3242f);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.header_brand .ko {
+  color: #e6c07c;
+}
+
+/* 눈 */
+.xmas_snow {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas_snow i {
+  position: absolute;
+  top: -8vh;
+  display: block;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0;
+  animation-name: xmasFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes xmasFall {
+  0% { transform: translate3d(0, -8vh, 0); opacity: 0; }
+  12% { opacity: 0.8; }
+  88% { opacity: 0.6; }
+  100% { transform: translate3d(var(--drift, 30px), 108vh, 0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas_snow { display: none; }
+}
+
+/* 로고 카드 시즌 문구 */
+.brand_season {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #e6c07c;
+}
+
+.brand_season::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: #b3242f;
+}
+
+.landing_wrap {
+  background:
+    radial-gradient(1000px 620px at 58% -12%, rgba(31, 74, 53, 0.55), transparent 64%),
+    radial-gradient(760px 460px at 6% 108%, rgba(179, 36, 47, 0.2), transparent 66%),
+    #050806;
+}
+
+.work_card {
+  border: 1px solid rgba(226, 192, 128, 0.18);
+}
+
+/* 카드 시즌 테두리 */
+.landing_wrap > .inr > .card:not(.logo_card) {
+  box-shadow: 0 0 0 1px rgba(201, 147, 85, 0.12);
+}
+
+.landing_wrap > .inr > .card:not(.logo_card):hover {
+  box-shadow:
+    0 20px 46px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(226, 192, 128, 0.38),
+    0 0 44px rgba(179, 36, 47, 0.16);
+}
+
+.logo_card::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(320px 260px at 30% 55%, rgba(179, 36, 47, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.logo_card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   MOBILE INTERFACE PATCH — 좁은 화면 레이아웃
+   ========================================================================== */
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 980px) {
+  #main_header {
+    height: 58px;
+    padding: 0 14px;
+  }
+
+  .header_nav {
+    display: none;
+  }
+
+  .header_left .header_brand {
+    gap: 6px;
+  }
+
+  .header_brand .en {
+    font-size: 18px;
+    letter-spacing: 1.2px;
+  }
+
+  .header_brand .divider {
+    font-size: 12px;
+  }
+
+  .header_brand .ko {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+
+  .header_right {
+    gap: 0;
+  }
+
+  .header_util {
+    border-left: 0;
+    padding-left: 0;
+    gap: 12px;
+  }
+
+  .header_util .deep_code_form {
+    display: none;
+  }
+
+  .header_util .util_link {
+    font-size: 11.5px;
+    color: #cfcfd4;
+  }
+
+  .header_util .util_link:nth-of-type(2) {
+    display: none;
+  }
+
+  .landing_wrap {
+    padding-top: 58px;
+  }
+
+  .category_page_wrap {
+    padding-top: 58px;
+  }
+
+  .landing_wrap > .inr {
+    align-items: stretch;
+    padding: 16px 16px 72px;
+    gap: 16px;
+  }
+
+  .landing_wrap > .inr > .card {
+    width: 100%;
+    max-width: none;
+    height: 360px;
+    border-radius: 14px;
+  }
+
+  .logo_card {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 6px 2px !important;
+  }
+
+  .side_tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: none;
+    margin: 18px 0 0;
+    gap: 8px;
+  }
+
+  .side_tabs li {
+    width: auto;
+  }
+
+  .side_tabs button {
+    height: 66px;
+  }
+
+  .side_tabs button:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 620px) {
+  #main_header {
+    height: 54px;
+    padding: 0 12px;
+  }
+
+  .header_brand .divider,
+  .header_brand .ko {
+    display: none;
+  }
+
+  .header_util .util_link {
+    font-size: 11px;
+  }
+
+  .landing_wrap {
+    padding-top: 54px;
+  }
+
+  .category_page_wrap {
+    padding-top: 54px;
+  }
+
+  .landing_wrap > .inr {
+    padding: 12px 12px 56px;
+    gap: 12px;
+  }
+
+  .landing_wrap > .inr > .card {
+    height: 290px;
+  }
+
+  .logo_card {
+    padding: 0 !important;
+  }
+
+  .brand_logo_text .en_brand {
+    font-size: 30px;
+    letter-spacing: 2px;
+  }
+
+  .brand_logo_text .ko_brand {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .brand_logo_text .brand_desc {
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+  .brand_season {
+    margin-top: 12px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .work_card .top .txt01 {
+    font-size: 18px;
+  }
+
+  .work_card .top .txt02 {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .work_card .btm {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    gap: 6px;
+  }
+
+  .work_card .btm a {
+    height: 36px;
+    font-size: 9.5px;
+    letter-spacing: 0;
+    padding: 0 4px;
+  }
+
+  .side_tabs {
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .side_tabs button {
+    height: 60px;
+    padding: 0 6px;
+    border-radius: 10px;
+  }
+
+  .side_tabs button .ko {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .side_tabs button .en {
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
+  }
+
+  .copyright {
+    font-size: 10.5px;
+    padding: 0 14px;
+    line-height: 1.9;
+  }
+
+  .copyright .cold_note {
+    font-size: 9.5px;
+  }
+
+  /* 카테고리 아카이브 */
+  .cat_hero {
+    padding: 28px 16px 24px;
+  }
+
+  .cat_breadcrumbs {
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .cat_main_title {
+    font-size: 30px;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .cat_main_desc {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .cat_content_wrap {
+    padding: 22px 14px 56px;
+  }
+
+  .cat_nav_pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    margin-bottom: 22px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .cat_nav_pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat_nav_pills .pill_tab {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .cat_cards_grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cat_project_card {
+    border-radius: 12px;
+  }
+}
+
+/* 모바일 마감 */
+@media (max-width: 980px) {
+  a,
+  button {
+    -webkit-tap-highlight-color: rgba(201, 147, 85, 0.18);
+  }
+
+  .side_tabs li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .side_tabs li:last-child:nth-child(odd) button {
+    height: 56px;
+  }
+}
+
+/* ==========================================================================
+   MOBILE INTERFACE v3 — 햄버거 메뉴 + 목록형 대표작
+   ========================================================================== */
+.mob_menu_btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 36px;
+  height: 36px;
+  margin-left: 4px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.mob_menu_btn span {
+  display: block;
+  width: 15px;
+  height: 1.5px;
+  background: #e6c07c;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mob_menu_btn.is-open span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.mob_menu_btn.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mob_menu_btn.is-open span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+.mob_menu {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .mob_menu_btn {
+    display: flex;
+  }
+
+  .mob_menu {
+    display: block;
+    position: fixed;
+    top: 58px;
+    left: 0;
+    right: 0;
+    z-index: 998;
+    max-height: calc(100vh - 58px);
+    overflow-y: auto;
+    background: rgba(8, 11, 9, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201, 147, 85, 0.24);
+    animation: mobMenuIn 0.18s ease;
+  }
+
+  .mob_menu[hidden] {
+    display: none;
+  }
+
+  .mob_menu_inner {
+    padding: 14px 16px 20px;
+  }
+
+  .mob_menu_label {
+    margin-bottom: 8px;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #7a7468;
+  }
+
+  .mob_menu_item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 4px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    color: #f0ede6;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .mob_menu_item span {
+    font-size: 9.5px;
+    letter-spacing: 1.4px;
+    color: #c99355;
+  }
+
+  .mob_menu_links {
+    display: flex;
+    gap: 18px;
+    padding-top: 16px;
+  }
+
+  .mob_menu_links a {
+    font-size: 12.5px;
+    color: #b9b4a8;
+    text-decoration: none;
+  }
+
+  .mob_menu_links a:hover {
+    color: #e6c07c;
+  }
+
+  body.mob_menu_open {
+    overflow: hidden;
+  }
+}
+
+@keyframes mobMenuIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 620px) {
+  /* 대표작: 큰 이미지 카드 → 목록형 행 */
+  .landing_wrap > .inr > .card:not(.logo_card) {
+    display: flex;
+    flex-direction: column;
+    height: 172px;
+    padding: 16px 16px 16px 42%;
+    background-size: 40% 100% !important;
+    background-position: left center !important;
+    background-repeat: no-repeat !important;
+    background-color: #0c100d;
+    border-radius: 12px;
+  }
+
+  .landing_wrap > .inr > .card:not(.logo_card) .card_dim {
+    background: linear-gradient(
+      90deg,
+      rgba(5, 8, 6, 0) 0%,
+      rgba(5, 8, 6, 0.1) 32%,
+      rgba(5, 8, 6, 0.88) 44%,
+      rgba(5, 8, 6, 0.94) 100%
+    );
+  }
+
+  .landing_wrap > .inr > .card:not(.logo_card) .top .txt01 {
+    font-size: 17px;
+    letter-spacing: -0.3px;
+  }
+
+  .landing_wrap > .inr > .card:not(.logo_card) .top .txt02 {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+  }
+
+  .landing_wrap > .inr > .card:not(.logo_card) .btm {
+    position: static;
+    margin-top: auto;
+    gap: 6px;
+  }
+
+  .landing_wrap > .inr > .card:not(.logo_card) .btm a {
+    height: 32px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.88);
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}
+
+/* ==========================================================================
+   CHRISTMAS 2026 v2 — 가랜드 · 오너먼트 · D-day · 리본
+   ========================================================================== */
+#main_header {
+  overflow: visible;
+}
+
+/* 헤더 아래 가랜드 조명 */
+.xmas_garland {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  right: 0;
+  height: 30px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.xmas_garland::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 34px;
+  border-bottom: 1px solid rgba(226, 192, 128, 0.38);
+  border-radius: 0 0 50% 50% / 0 0 32px 32px;
+}
+
+.xmas_garland i {
+  position: absolute;
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bulb, #f0c46a);
+  box-shadow: 0 0 9px 1px var(--bulb, #f0c46a);
+  animation: xmasTwinkle 2.8s ease-in-out infinite;
+  transform: translate(-50%, 0);
+}
+
+@keyframes xmasTwinkle {
+  0%, 100% { opacity: 0.35; filter: brightness(0.8); }
+  45% { opacity: 1; filter: brightness(1.5); }
+  60% { opacity: 0.85; }
+}
+
+/* 로고 카드 오너먼트 */
+.xmas_ornaments {
+  position: absolute;
+  top: -4px;
+  right: 2px;
+  z-index: 2;
+  display: flex;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.xmas_ornaments span {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, #fffaf0 0%, rgba(255, 255, 255, 0.45) 16%, transparent 34%),
+    radial-gradient(circle at 50% 50%, var(--orn, #b3242f) 58%, rgba(0, 0, 0, 0.55) 100%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55), inset 0 0 8px rgba(0, 0, 0, 0.35);
+  transform-origin: 50% -24px;
+  animation: xmasSway 6.5s ease-in-out infinite;
+}
+
+.xmas_ornaments span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, rgba(226, 192, 128, 0.75), rgba(226, 192, 128, 0.15));
+  transform: translateX(-50%);
+}
+
+.xmas_ornaments span:nth-child(1) {
+  --orn: #b3242f;
+  margin-top: 16px;
+  animation-delay: -1.4s;
+}
+
+.xmas_ornaments span:nth-child(2) {
+  --orn: #d9b06a;
+  margin-top: 40px;
+  animation-delay: -3.1s;
+}
+
+.xmas_ornaments span:nth-child(3) {
+  --orn: #2f6b4a;
+  margin-top: 8px;
+  animation-delay: -2.2s;
+}
+
+@keyframes xmasSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* 시즌 배지 (문구 + 리스 + D-day) */
+.xmas_season {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.xmas_season_left {
+  min-width: 0;
+}
+
+.xmas_season .brand_season {
+  margin-top: 0;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+}
+
+.xmas_tree {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: 4px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 11px solid #3d7d5b;
+}
+
+.xmas_tree::after {
+  content: "";
+  position: absolute;
+  left: -1.5px;
+  top: 10px;
+  width: 3px;
+  height: 3px;
+  background: #8b6b3e;
+}
+
+.xmas_season_note {
+  margin-top: 7px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: #8f8a7c;
+  word-break: keep-all;
+}
+
+.xmas_seal {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.xmas_wreath {
+  width: 46px;
+  height: 46px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+.xmas_dday {
+  padding: 2px 7px;
+  border: 1px solid rgba(226, 192, 128, 0.45);
+  border-radius: 20px;
+  background: rgba(179, 36, 47, 0.16);
+  color: #f0c46a;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.xmas_dday.is-today {
+  background: #b3242f;
+  border-color: #e8454f;
+  color: #fff6e6;
+}
+
+/* 카드 시즌 리본 */
+.work_card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 4;
+  background: linear-gradient(90deg, #b3242f, #d9b06a 32%, #2f6b4a 60%, #d9b06a 84%, #b3242f);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.work_card::after {
+  content: "✦";
+  position: absolute;
+  top: 11px;
+  right: 13px;
+  z-index: 5;
+  font-size: 12px;
+  line-height: 1;
+  color: #f4dca6;
+  text-shadow: 0 0 9px rgba(244, 220, 166, 0.9);
+  pointer-events: none;
+  animation: xmasStarPulse 3.4s ease-in-out infinite;
+}
+
+@keyframes xmasStarPulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* 카테고리 타일 별 */
+.side_tabs button {
+  position: relative;
+}
+
+.side_tabs button::after {
+  content: "✦";
+  position: absolute;
+  top: 9px;
+  right: 11px;
+  font-size: 10px;
+  line-height: 1;
+  color: rgba(230, 192, 124, 0.5);
+  pointer-events: none;
+}
+
+/* 푸터 시즌 문구 */
+.xmas_signoff {
+  display: block;
+  margin-top: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c99355;
+}
+
+.footer_right .xmas_signoff {
+  margin-top: 0;
+  margin-bottom: 6px;
+  text-align: right;
+}
+
+/* 눈 깊이감 */
+.xmas_snow i.glint {
+  background: #ffe9b5;
+  box-shadow: 0 0 8px 2px rgba(255, 214, 138, 0.85);
+}
+
+.xmas_snow i.soft {
+  filter: blur(1.4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas_garland i,
+  .xmas_ornaments span,
+  .work_card::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .xmas_garland {
+    height: 22px;
+  }
+
+  .xmas_garland i {
+    width: 6px;
+    height: 6px;
+  }
+
+  .xmas_ornaments {
+    right: 0;
+    gap: 14px;
+  }
+
+  .xmas_ornaments span {
+    width: 18px;
+    height: 18px;
+  }
+
+  .xmas_wreath {
+    width: 40px;
+    height: 40px;
+  }
+
+  .xmas_season .brand_season {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 620px) {
+  .xmas_garland {
+    height: 18px;
+  }
+
+  .xmas_garland i {
+    width: 5px;
+    height: 5px;
+    box-shadow: 0 0 7px 1px var(--bulb, #f0c46a);
+  }
+
+  .xmas_ornaments {
+    top: -2px;
+    gap: 12px;
+  }
+
+  .xmas_ornaments span {
+    width: 15px;
+    height: 15px;
+  }
+
+  .xmas_ornaments span::before {
+    height: 18px;
+  }
+
+  .xmas_ornaments span:nth-child(2) {
+    margin-top: 30px;
+  }
+
+  .xmas_season {
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .xmas_season .brand_season {
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    white-space: normal;
+  }
+
+  .xmas_season_note {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .xmas_wreath {
+    width: 34px;
+    height: 34px;
+  }
+
+  .xmas_dday {
+    font-size: 10px;
+  }
+
+  .xmas_signoff {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .footer_right .xmas_signoff {
+    text-align: left;
+    margin-bottom: 4px;
+  }
+}
+
+/* 가랜드 높이만큼 상단 여백 확보 */
+.landing_wrap,
+.category_page_wrap {
+  padding-top: 94px;
+}
+
+@media (max-width: 980px) {
+  .landing_wrap,
+  .category_page_wrap {
+    padding-top: 84px;
+  }
+}
+
+@media (max-width: 620px) {
+  .landing_wrap,
+  .category_page_wrap {
+    padding-top: 76px;
+  }
+}
+
+/* 모바일 메뉴가 열리면 가랜드는 숨김 */
+.xmas_garland {
+  transition: opacity 0.18s ease;
+}
+
+body.mob_menu_open .xmas_garland {
+  opacity: 0;
+}
+
+/* 좁은 데스크톱 로고 컬럼에서는 시즌 블록을 세로로 정리 */
+@media (min-width: 981px) {
+  .xmas_season {
+    max-width: 214px;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .xmas_season_left {
+    flex: 1 1 100%;
+  }
+
+  .xmas_season_note {
+    font-size: 11px;
+    line-height: 1.55;
+    color: #847e70;
+  }
+
+  .xmas_seal {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .xmas_wreath {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ==========================================================================
+   산타 모자 — 헤더 로고
+   ========================================================================== */
+.header_brand .en {
+  position: relative;
+  display: inline-block;
+}
+
+.santa_hat {
+  position: absolute;
+  top: -12px;
+  right: -15px;
+  width: 27px;
+  height: 19px;
+  overflow: visible;
+  transform-origin: 22% 88%;
+  transform: rotate(-9deg);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+  animation: santaHatBob 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes santaHatBob {
+  0%, 100% { transform: rotate(-9deg); }
+  50% { transform: rotate(-3deg) translateY(-1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .santa_hat { animation: none; }
+}
+
+@media (max-width: 980px) {
+  .santa_hat {
+    top: -11px;
+    right: -13px;
+    width: 24px;
+    height: 17px;
+  }
+}
+
+@media (max-width: 620px) {
+  .santa_hat {
+    top: -9px;
+    right: -12px;
+    width: 21px;
+    height: 15px;
+  }
+}
+
+/* ==========================================================================
+   크리스마스 백그라운드 트리
+   ========================================================================== */
+.landing_wrap > .inr {
+  z-index: 1;
+}
+
+.xmas_bgtree {
+  position: absolute;
+  top: 64px;
+  bottom: 0;
+  left: 50%;
+  width: min(900px, 74vw);
+  transform: translateX(-50%);
+  z-index: 0;
+  opacity: 0.3;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 12%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 12%, #000 78%, transparent 100%);
+}
+
+.xmas_bgtree svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bgTreeLights circle {
+  animation: bgTreeGlow 4.2s ease-in-out infinite;
+}
+
+.bgTreeLights circle:nth-child(2n) { animation-delay: -1.3s; }
+.bgTreeLights circle:nth-child(3n) { animation-delay: -2.6s; }
+.bgTreeLights circle:nth-child(5n) { animation-delay: -0.7s; }
+
+@keyframes bgTreeGlow {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgTreeLights circle { animation: none; opacity: 0.7; }
+}
+
+@media (max-width: 980px) {
+  .xmas_bgtree {
+    top: 58px;
+    width: min(680px, 92vw);
+    opacity: 0.22;
+  }
+}
+
+@media (max-width: 620px) {
+  .xmas_bgtree {
+    top: 54px;
+    width: 118vw;
+    opacity: 0.26;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, #000 12%, #000 58%, transparent 92%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, #000 12%, #000 58%, transparent 92%);
+  }
+}
