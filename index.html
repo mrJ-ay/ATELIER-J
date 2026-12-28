@@ -3,26 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, minimum-scale=1" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta name="description" content="ATELIER J · 웹 프로젝트 포털" />
+    <meta name="theme-color" content="#07090e" />
+    <meta name="description" content="ATELIER J · 독립 웹 서비스 & 인터랙티브 스튜디오 포털" />
     <title>ATELIER J</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261228" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261228_studio" />
   </head>
   <body>
-    <!-- Top Fixed Header (항상 상단에 위치) -->
+    <div class="ambient_mesh" aria-hidden="true"></div>
+
+    <!-- Top Fixed Glass Header -->
     <header id="main_header">
       <div class="header_left">
         <a href="#home" class="header_brand" id="brandHomeLink">
+          <span class="brand_mark">J</span>
           <span class="en">ATELIER J</span>
-          <span class="divider">/</span>
           <span class="ko">아뜰리에 J</span>
         </a>
       </div>
+
       <div class="header_right">
-        <div class="header_nav">
+        <nav class="header_nav" aria-label="카테고리">
           <button type="button" class="nav_btn active" data-view="home">HOME</button>
           <button type="button" class="nav_btn" data-view="all">ALL</button>
           <button type="button" class="nav_btn" data-view="game">GAME</button>
@@ -30,13 +33,14 @@
           <button type="button" class="nav_btn" data-view="media">MEDIA</button>
           <button type="button" class="nav_btn" data-view="tool">TOOLS</button>
           <button type="button" class="nav_btn nav_deepweb" data-view="deepweb" hidden>DEEP WEB</button>
-        </div>
+        </nav>
+
         <div class="header_util">
           <form id="deepCodeForm" class="deep_code_form" autocomplete="off">
             <input id="deepCodeInput" type="text" placeholder="ACCESS CODE" aria-label="접근 코드 입력" />
             <button type="submit" id="deepCodeBtn">ENTER</button>
           </form>
-          <a href="#login" id="oneidAuthBtn" class="util_link">ONEID 로그인</a>
+          <a href="#login" id="oneidAuthBtn" class="util_link util_primary">ONEID 로그인</a>
           <a href="https://oneid-helpdesk.onrender.com/?service=ATELIER%20J" target="_blank" rel="noopener" class="util_link">고객센터</a>
           <button type="button" class="mob_menu_btn" id="mobMenuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobMenu">
             <span></span><span></span><span></span>
@@ -45,13 +49,12 @@
       </div>
     </header>
 
-    <!-- 1. LANDING PORTAL VIEW (HOME) -->
-
+    <!-- Mobile Drawer -->
     <div class="mob_menu" id="mobMenu" hidden>
       <div class="mob_menu_inner">
-        <p class="mob_menu_label">카테고리</p>
+        <p class="mob_menu_label">NAVIGATION</p>
         <button type="button" class="mob_menu_item" data-mobile-view="home">홈<span>HOME</span></button>
-        <button type="button" class="mob_menu_item" data-mobile-view="all">전체 보기<span>ALL</span></button>
+        <button type="button" class="mob_menu_item" data-mobile-view="all">전체 서비스<span>ALL</span></button>
         <button type="button" class="mob_menu_item" data-mobile-view="game">게임<span>GAME</span></button>
         <button type="button" class="mob_menu_item" data-mobile-view="finance">금융 · 마켓<span>FINANCE</span></button>
         <button type="button" class="mob_menu_item" data-mobile-view="media">미디어 · 창작<span>MEDIA</span></button>
@@ -63,114 +66,171 @@
       </div>
     </div>
 
+    <!-- 1. STUDIO BENTO LANDING VIEW (HOME) -->
     <main id="view_home" class="page_view active">
-      <div class="landing_wrap">
-        <!-- Main Center: Logo + 3 Flagship Cards + Right Category Tabs -->
-        <div class="inr inr_kansong">
-          <!-- Brand Logo Block -->
-          <div class="card logo_card">
-            <div class="brand_logo_text">
-              <span class="en_brand">ATELIER J</span>
-              <span class="ko_brand">아뜰리에 J</span>
-              <p class="brand_desc">DearJ가 제작한 15개의 독립 웹 서비스와 가상 경제, 실시간 시뮬레이션의 관문입니다.</p>
-            </div>
+      <div class="studio_container">
+        <!-- Hero Section -->
+        <section class="studio_hero">
+          <div class="hero_eyebrow">
+            <span class="live_dot"></span>
+            <span>DIGITAL STUDIO &amp; CONNECTED UNIVERSE</span>
           </div>
-
-          <!-- 1. Featured Work 1: PIGSTY (피그스티) -->
-          <div class="card work_card work_pigsty">
-            <a href="https://pigsty.onrender.com" target="_blank" rel="noopener" class="main_click"></a>
-            <div class="card_dim"></div>
-            <div class="top">
-              <div class="txt01">피그스티</div>
-              <div class="txt02">PIGSTY</div>
-            </div>
-            <div class="btm">
-              <a href="https://pigsty.onrender.com" target="_blank" rel="noopener">웹사이트 WEBSITE</a>
-              <a href="https://pigsty.onrender.com" target="_blank" rel="noopener">커뮤니티 FEED</a>
-            </div>
+          <h1 class="hero_title">
+            <span class="serif_accent">Atelier J</span> — 하나의 세계관으로 연결된<br />
+            독립 웹 서비스 아카이브
+          </h1>
+          <p class="hero_sub">
+            DearJ가 설계하고 운영하는 가상 경제, AI 의식 엔진, 미디어, 게임, 행정·사법 시스템을 한곳에서 탐색하세요.
+          </p>
+          <div class="hero_actions">
+            <button type="button" class="btn_studio_primary cat_tab_trigger" data-go="all">
+              전체 프로젝트 보기 <span>→</span>
+            </button>
+            <a href="https://anima-ai-five.vercel.app" target="_blank" rel="noopener" class="btn_studio_ghost">
+              ✨ ANIMA AI 바로가기 ↗
+            </a>
           </div>
+        </section>
 
-          <!-- 2. Featured Work 2: FAKEPRESS (페이크프레스) -->
-          <div class="card work_card work_fakepress">
-            <a href="https://fakepress-1.onrender.com" target="_blank" rel="noopener" class="main_click"></a>
-            <div class="card_dim"></div>
-            <div class="top">
-              <div class="txt01">페이크프레스</div>
-              <div class="txt02">FAKEPRESS</div>
+        <!-- Bento Showcase Grid -->
+        <section class="bento_grid">
+          <!-- Featured 1: ANIMA -->
+          <a href="https://anima-ai-five.vercel.app" target="_blank" rel="noopener" class="bento_card bento_wide">
+            <div class="bento_media">
+              <img src="shots/anima.png" alt="ANIMA AI" />
             </div>
-            <div class="btm">
-              <a href="https://fakepress-1.onrender.com" target="_blank" rel="noopener">웹사이트 WEBSITE</a>
-              <a href="https://fakepress-1.onrender.com" target="_blank" rel="noopener">기사발행 PRESS</a>
+            <div class="bento_body">
+              <div class="bento_meta">
+                <span class="bento_tag tag_cyan">NEW · NEURO-PLASTIC AI</span>
+                <span class="bento_arrow">↗</span>
+              </div>
+              <h3>ANIMA</h3>
+              <p>실시간 온라인 역전파와 헵 시냅스 기억 그래프, 자유 에너지로 다중 사용자에게서 누적 학습하는 자율 인지 AI.</p>
             </div>
+          </a>
+
+          <!-- Featured 2: PIGSTY -->
+          <a href="https://pigsty.onrender.com" target="_blank" rel="noopener" class="bento_card">
+            <div class="bento_media">
+              <img src="shots/pigsty.png" alt="PIGSTY" />
+            </div>
+            <div class="bento_body">
+              <div class="bento_meta">
+                <span class="bento_tag">COMMUNITY</span>
+                <span class="bento_arrow">↗</span>
+              </div>
+              <h3>PIGSTY · 피그스티</h3>
+              <p>가상 세계관 기반 실시간 커뮤니티 &amp; 피드 플랫폼.</p>
+            </div>
+          </a>
+
+          <!-- Featured 3: FAKEPRESS -->
+          <a href="https://fakepress-1.onrender.com" target="_blank" rel="noopener" class="bento_card">
+            <div class="bento_media">
+              <img src="shots/fakepress.png" alt="FAKEPRESS" />
+            </div>
+            <div class="bento_body">
+              <div class="bento_meta">
+                <span class="bento_tag">MEDIA · PRESS</span>
+                <span class="bento_arrow">↗</span>
+              </div>
+              <h3>FAKEPRESS · 페이크프레스</h3>
+              <p>속보 발행과 여론이 순환하는 가상 언론사 시스템.</p>
+            </div>
+          </a>
+
+          <!-- Featured 4: INKVOID -->
+          <a href="https://inkvoid-eoqx.onrender.com" target="_blank" rel="noopener" class="bento_card">
+            <div class="bento_media">
+              <img src="shots/inkvoid.png" alt="INKVOID" />
+            </div>
+            <div class="bento_body">
+              <div class="bento_meta">
+                <span class="bento_tag">LIBRARY</span>
+                <span class="bento_arrow">↗</span>
+              </div>
+              <h3>INKVOID · 잉크보이드</h3>
+              <p>창작과 기록이 아카이빙되는 다크 톤 디지털 서재.</p>
+            </div>
+          </a>
+
+          <!-- Featured 5: ONEID -->
+          <a href="https://oneid-ruddy.vercel.app" target="_blank" rel="noopener" class="bento_card">
+            <div class="bento_media">
+              <img src="shots/oneid.png" alt="ONEID" />
+            </div>
+            <div class="bento_body">
+              <div class="bento_meta">
+                <span class="bento_tag tag_purple">CORE · SSO</span>
+                <span class="bento_arrow">↗</span>
+              </div>
+              <h3>ONEID · 통합 인증</h3>
+              <p>ATELIER J 모든 서비스를 하나로 잇는 OAuth2 통합 계정.</p>
+            </div>
+          </a>
+        </section>
+
+        <!-- Category Directory Cards -->
+        <section class="cat_strip_section">
+          <div class="strip_header">
+            <span class="mono_kicker">EXPLORE BY CATEGORY</span>
           </div>
-
-          <!-- 3. Featured Work 3: INKVOID (잉크보이드) -->
-          <div class="card work_card work_inkvoid">
-            <a href="https://inkvoid-eoqx.onrender.com" target="_blank" rel="noopener" class="main_click"></a>
-            <div class="card_dim"></div>
-            <div class="top">
-              <div class="txt01">잉크보이드</div>
-              <div class="txt02">INKVOID</div>
-            </div>
-            <div class="btm">
-              <a href="https://inkvoid-eoqx.onrender.com" target="_blank" rel="noopener">웹사이트 WEBSITE</a>
-              <a href="https://inkvoid-eoqx.onrender.com" target="_blank" rel="noopener">서재읽기 LIBRARY</a>
-            </div>
-          </div>
-
-          <!-- Right Side: Category Tabs (클릭 시 해당 카테고리 전체 페이지로 전환) -->
           <ul class="side_tabs">
             <li class="cat_tab" data-cat="all">
               <button type="button">
+                <span class="cat_num">00</span>
                 <span class="ko">전체 보기</span>
-                <span class="en">ALL</span>
+                <span class="en">ALL SERVICES</span>
               </button>
             </li>
             <li class="cat_tab" data-cat="game">
               <button type="button">
+                <span class="cat_num">01</span>
                 <span class="ko">게임</span>
                 <span class="en">GAME</span>
               </button>
             </li>
             <li class="cat_tab" data-cat="finance">
               <button type="button">
+                <span class="cat_num">02</span>
                 <span class="ko">금융 · 마켓</span>
                 <span class="en">FINANCE</span>
               </button>
             </li>
             <li class="cat_tab" data-cat="media">
               <button type="button">
+                <span class="cat_num">03</span>
                 <span class="ko">미디어 · 창작</span>
                 <span class="en">MEDIA</span>
               </button>
             </li>
             <li class="cat_tab" data-cat="tool">
               <button type="button">
+                <span class="cat_num">04</span>
                 <span class="ko">도구 · AI</span>
                 <span class="en">TOOLS</span>
               </button>
             </li>
             <li class="cat_tab cat_deepweb" data-cat="deepweb" hidden>
               <button type="button">
+                <span class="cat_num">99</span>
                 <span class="ko">딥웹</span>
                 <span class="en">DEEP WEB</span>
               </button>
             </li>
           </ul>
-        </div>
+        </section>
 
-        <!-- Bottom Copyright -->
-        <div class="copyright">
-          &copy; 2026 ATELIER J · DearJ. All rights reserved.
-          <span class="cold_note">※ 무료 서버 특성상 처음 들어갈 때 30~50초의 부팅 시간이 발생할 수 있습니다.</span>
-        </div>
+        <footer class="studio_footer">
+          <span>&copy; 2026 ATELIER J · DearJ. All rights reserved.</span>
+          <span class="cold_note">※ 무료 서버 인스턴스는 첫 접속 시 30~50초의 부팅 시간이 소요될 수 있습니다.</span>
+        </footer>
       </div>
     </main>
 
-    <!-- 2. CATEGORY ARCHIVE FULL-PAGE VIEW (GAME, FINANCE, MEDIA, TOOLS) -->
+    <!-- 2. CATEGORY ARCHIVE FULL-PAGE VIEW -->
     <main id="view_category" class="page_view">
       <div class="category_page_wrap">
-        <!-- Subpage Hero Banner -->
         <div class="cat_hero">
           <div class="cat_hero_inner">
             <div class="cat_breadcrumbs">
@@ -183,7 +243,6 @@
           </div>
         </div>
 
-        <!-- Category Grid Section -->
         <div class="cat_content_wrap">
           <div class="cat_nav_pills" id="catNavPills">
             <button type="button" class="pill_tab" data-target="all">전체 ALL</button>
@@ -194,12 +253,9 @@
             <button type="button" class="pill_tab pill_deepweb" data-target="deepweb" hidden>딥웹 DEEP WEB</button>
           </div>
 
-          <div class="cat_cards_grid" id="categoryCardsGrid">
-            <!-- Dynamically populated by main.js -->
-          </div>
+          <div class="cat_cards_grid" id="categoryCardsGrid"></div>
         </div>
 
-        <!-- Subpage Footer -->
         <footer class="sub_footer">
           <div class="footer_inner">
             <div class="footer_left">
@@ -216,6 +272,14 @@
 
     <script>
       (function () {
+        document.querySelectorAll('.cat_tab_trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.go;
+            const nav = document.querySelector('.header_nav .nav_btn[data-view="' + target + '"]');
+            if (nav) nav.click();
+          });
+        });
+
         const btn = document.getElementById('mobMenuBtn');
         const menu = document.getElementById('mobMenu');
         if (!btn || !menu) return;
@@ -238,18 +302,20 @@
           });
         });
 
-        document.getElementById('mobOneidLink')?.addEventListener('click', () => setOpen(false));
-
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && !menu.hidden) setOpen(false);
-        });
-
-        window.addEventListener('resize', () => {
-          if (window.innerWidth > 980 && !menu.hidden) setOpen(false);
-        });
+        const mobOneid = document.getElementById('mobOneidLink');
+        const mainOneid = document.getElementById('oneidAuthBtn');
+        if (mobOneid && mainOneid) {
+          const syncLabel = () => { mobOneid.textContent = mainOneid.textContent; };
+          syncLabel();
+          new MutationObserver(syncLabel).observe(mainOneid, { childList: true, characterData: true, subtree: true });
+          mobOneid.addEventListener('click', (e) => {
+            e.preventDefault();
+            setOpen(false);
+            mainOneid.click();
+          });
+        }
       })();
     </script>
-    <script type="module" src="main.js?v=20261215_kinecta"></script>
+    <script src="main.js?v=20261228_studio"></script>
   </body>
 </html>
-
