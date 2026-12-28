@@ -267,6 +267,14 @@ export const categoryData = {
         desc: '민·형사 소장 접수, 원뱅크 에스크로 기반 자유 변호사 선임, 공개 변론(이의 있소!) 및 재판관 판결 선고 시 계좌 강제추심·교화소 자동 투옥이 집행되는 최고 법원.'
       },
       {
+        title: 'ANIMA',
+        ko: '아니마 · 자율 신경 가소성 AI',
+        badge: '신경가소성 AI · ONEID',
+        url: 'https://anima-ai-five.vercel.app',
+        shot: 'anima.png',
+        desc: '실시간 온라인 역전파와 헵(Hebbian) 시냅스 기억 그래프, 자유 에너지(예측 오차)로 다중 사용자에게서 누적 학습하는 자율 인지 AI.'
+      },
+      {
         title: 'VERITAS',
         ko: '베리타스 · 국립대학교 & 국가고시원',
         badge: '국립대학 · CBT 사법시험',
