@@ -28,6 +28,22 @@ export const categoryData = {
         url: 'https://keywar-96xe.onrender.com',
         shot: 'keywar.png',
         desc: 'PLAY를 누르면 즉시 1:1 랜덤 매칭되어 3초 카운트다운 후 주제 없이 바로 붙는 실시간 온라인 키배 아레나.'
+      },
+      {
+        title: 'CONIX',
+        ko: '코닉스 · 레트로 오락실 아케이드',
+        badge: '오락실 · LAN 멀티',
+        url: 'https://conix-nine.vercel.app',
+        shot: 'conix.png',
+        desc: '팩맨·테트리스·레트로 KOF·아웃런·스페이스 인베이더 등 9종 클래식 아케이드 게임을 오락기 캐비닛 UI와 로컬 2인·WebRTC LAN 멀티플레이로 즐기는 웹 오락실 플랫폼.'
+      },
+      {
+        title: 'VAPOR',
+        ko: '베이퍼 · 인디 게임 스토어',
+        badge: '스토어 · 장바구니',
+        url: 'https://vapor-topaz.vercel.app',
+        shot: 'vapor.png',
+        desc: '로그인 연동, 장바구니·구매 및 직접 만든 파이썬/인디 게임을 업로드하고 다운로드할 수 있는 스팀 스타일 게임 스토어 플랫폼.'
       }
     ]
   },
@@ -114,6 +130,14 @@ export const categoryData = {
         url: 'https://my-band-frbe.onrender.com',
         shot: 'myband.png',
         desc: 'MusicXML 악보를 업로드하고 오케스트라·밴드·마칭밴드 등 원하는 악단으로 합주를 감상하는 스튜디오.'
+      },
+      {
+        title: 'VOICE BAND',
+        ko: '보이스 밴드 · 멀티 성대모사 합주',
+        badge: '멀티 합주 · 영상 더빙',
+        url: 'https://voice-band-smoky.vercel.app',
+        shot: 'voiceband.png',
+        desc: '대기방에서 랜덤으로 악기를 배정받아 한 명씩 목소리로 악기 소리를 녹음하고, DAY6 공연 영상 보컬 위에 더빙 합주·녹화하는 멀티 스튜디오.'
       },
       {
         title: 'IBM 704 VOX',
@@ -643,6 +667,17 @@ async function initOneIdAuth() {
       }
     } catch { /* keep cached UI if offline */ }
   }
+}
+
+if (window.self !== window.top) {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    if (a.getAttribute('target') === '_blank' && /^https?:\/\//i.test(a.href)) {
+      e.preventDefault();
+      window.parent.postMessage({ type: 'KINECTA_OPEN_URL', url: a.href, title: a.textContent.trim() }, '*');
+    }
+  });
 }
 
 
